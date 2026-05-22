@@ -1,0 +1,246 @@
+<!DOCTYPE html> 
+<!-- Define que este documento é HTML5 -->
+
+<html lang="pt-br"> 
+<!-- Início da tag <html>, define o idioma da página como português do Brasil -->
+
+<head>
+    <!-- Início da seção <head>, onde ficam meta informações, título e estilos da página -->
+    
+    <meta charset="UTF-8"> 
+    <!-- Define a codificação de caracteres como UTF-8 para suportar acentos e símbolos -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <!-- Faz a página ser responsiva, ajustando a largura à tela do dispositivo -->
+
+    <title>Calculadora de IMC Escolar</title> 
+    <!-- Define o título que aparece na aba do navegador -->
+
+    <style>
+        /* Início da seção de estilos CSS */
+
+        body {
+            /* Estilos aplicados ao corpo inteiro da página */
+            font-family: sans-serif; 
+            /* Define fonte sem serifa para toda a página */
+
+            display: flex; 
+            /* Ativa o sistema flexível de alinhamento de caixas */
+
+            justify-content: center; 
+            /* Alinha horizontalmente todo o conteúdo no centro */
+
+            align-items: center; 
+            /* Alinha verticalmente todo o conteúdo no centro */
+
+            height: 100vh; 
+            /* Faz a altura do body ser igual à altura da tela do dispositivo */
+
+            margin: 0; 
+            /* Remove margens padrão do navegador */
+
+            background-color: #f4f4f9; 
+            /* Define cor de fundo cinza muito claro */
+        }
+
+        .container {
+            /* Estilos da caixa branca central que contém os inputs e botão */
+            background: white; 
+            /* Cor de fundo branca */
+
+            padding: 30px; 
+            /* Espaçamento interno da caixa */
+
+            border-radius: 15px; 
+            /* Cantos arredondados */
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            /* Sombra leve para dar relevo */
+
+            text-align: center; 
+            /* Centraliza o texto dentro da caixa */
+
+            width: 300px; 
+            /* Define largura fixa de 300px */
+        }
+
+        h2 { 
+            /* Estilo do título principal dentro da caixa */
+            color: #333; 
+            /* Cor cinza escuro */
+
+            margin-bottom: 20px;
+            /* Espaço abaixo do título antes dos inputs */
+        }
+
+        input {
+            /* Estilo dos campos de digitação de peso e altura */
+            width: 100%; 
+            /* Ocupa toda a largura da caixa */
+
+            padding: 10px; 
+            /* Espaço interno do input */
+
+            margin: 10px 0; 
+            /* Espaço entre os inputs */
+
+            border: 1px solid #ccc; 
+            /* Borda cinza clara */
+
+            border-radius: 5px; 
+            /* Cantos arredondados */
+
+            box-sizing: border-box; 
+            /* Garante que padding não aumente o tamanho total */
+        }
+
+        button {
+            /* Estilo do botão de calcular */
+            width: 100%; 
+            /* Largura igual aos inputs */
+
+            padding: 10px; 
+            /* Espaço interno do botão */
+
+            background-color: #28a745; 
+            /* Cor verde */
+
+            color: white; 
+            /* Texto branco */
+
+            border: none; 
+            /* Remove borda padrão */
+
+            border-radius: 5px; 
+            /* Cantos arredondados */
+
+            cursor: pointer; 
+            /* Cursor muda para mãozinha ao passar por cima */
+
+            font-size: 16px; 
+            /* Tamanho da fonte do botão */
+
+            font-weight: bold;
+            /* Deixa o texto em negrito */
+        }
+
+        button:hover { 
+            /* Estilo do botão quando o mouse passa por cima */
+            background-color: #218838; 
+            /* Verde um pouco mais escuro */
+        }
+
+        #resultado {
+            /* Área que mostra o resultado do IMC */
+            margin-top: 20px; 
+            /* Espaço acima do botão */
+
+            display: none; 
+            /* Inicialmente escondido */
+        }
+
+        .info-imc { 
+            /* Estilo do número do IMC */
+            font-weight: bold; 
+            /* Número em negrito */
+
+            font-size: 1.2em; 
+            /* Tamanho da fonte um pouco maior */
+
+            color: #007bff; 
+            /* Cor azul */
+        }
+
+    </style>
+    <!-- Fecha a seção de estilos CSS -->
+</head>
+
+<body>
+<!-- Início do corpo da página, onde todo conteúdo visível fica -->
+
+<div class="container">
+    <!-- Caixa branca central contendo título, inputs, botão e resultados -->
+
+    <h2>Calculadora IMC</h2>
+    <!-- Título da calculadora -->
+
+    <input type="number" id="peso" placeholder="Peso (ex: 70.5)" step="0.01">
+    <!-- Campo para digitar o peso em kg, aceita decimais -->
+
+    <input type="number" id="altura" placeholder="Altura (ex: 1.75)" step="0.01">
+    <!-- Campo para digitar a altura em metros, aceita decimais -->
+
+    <button onclick="calcular()">Calcular</button>
+    <!-- Botão que chama a função calcular() ao ser clicado -->
+
+    <div id="resultado">
+        <!-- Área que mostrará o resultado do IMC -->
+        <p class="info-imc" id="valor-imc"></p> 
+        <!-- Parágrafo que exibirá o valor do IMC calculado -->
+
+        <p id="classificacao"></p> 
+        <!-- Parágrafo que exibirá a classificação do IMC -->
+    </div> 
+</div> 
+
+<script>
+    /* Início da seção JavaScript */
+
+    function calcular() {
+        /* Função principal que calcula o IMC */
+
+        const peso = parseFloat(document.getElementById('peso').value);
+        /* Pega o valor do input de peso e transforma em número decimal */
+
+        const altura = parseFloat(document.getElementById('altura').value);
+        /* Pega o valor do input de altura e transforma em número decimal */
+
+        const divResultado = document.getElementById('resultado');
+        /* Referência à div que mostrará o resultado */
+
+        if (peso > 0 && altura > 0) {
+            /* Só calcula se os valores forem positivos e válidos */
+
+            const imc = (peso / (altura * altura)).toFixed(2);
+            /* Calcula IMC e arredonda para duas casas decimais */
+
+            let status = ""; 
+            /* Variável que armazenará a classificação do IMC */
+
+            if (imc < 18.5) {
+                status = "Abaixo do peso"; 
+                /* IMC menor que 18.5 */
+            } else if (imc < 25) {
+                status = "Peso normal"; 
+                /* IMC entre 18.5 e 24.9 */
+            } else if (imc < 30) {
+                status = "Sobrepeso"; 
+                /* IMC entre 25 e 29.9 */
+            } else {
+                status = "Obesidade"; 
+                /* IMC 30 ou mais */
+            }
+
+            document.getElementById('valor-imc').innerText = "Seu IMC: " + imc;
+            /* Mostra o valor do IMC na tela */
+
+            document.getElementById('classificacao').innerText = "Resultado: " + status;
+            /* Mostra a classificação do IMC */
+
+            divResultado.style.display = "block";
+            /* Torna visível a área de resultado */
+
+        } else {
+            alert("Por favor, preencha o peso e a altura corretamente!");
+            /* Caso algum campo esteja vazio ou inválido, mostra alerta */
+        }
+    }
+    /* Fecha a função calcular */
+</script> 
+<!-- Fecha a seção de JavaScript -->
+
+</body> 
+<!-- Fecha o corpo da página -->
+
+</html>
+<!-- Fecha o documento HTML completo -->
